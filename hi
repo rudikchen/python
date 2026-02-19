@@ -1,0 +1,41 @@
+alter = float(input("alter?"))
+gw = float(input("jetzt gewicht"))
+gr = float(input("und größe?"))
+
+def berechne_bmi(gw, gr):
+    if gr > 3:
+        gr = gr / 100
+    bmi = gw / (gr**2)
+    bmi = round(bmi, 2)
+    return bmi
+
+def bmi_kategorie(bmi):
+    if alter > 65:
+        if bmi < 24:
+            return "Untergewicht"
+        elif bmi < 29:
+            return "Normalgewicht"
+        else:
+            return "Übergwicht"
+
+
+
+    else:
+        if bmi < 18.5:
+            return "Untergewicht"
+        elif bmi < 24.9:
+            return "Normalgewicht"
+        elif bmi < 29.9:
+            return "Übergwicht"
+        elif bmi < 34.9:
+            return "Adipositas Grad 1"
+        elif bmi < 39.9:
+            return "Adipositas Grad 2"
+        else:
+            return "Adipositas Grad 3"
+
+      
+bmi = berechne_bmi(gw, gr)
+kategorie = bmi_kategorie(bmi)
+print(bmi)
+print(kategorie)
